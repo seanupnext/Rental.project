@@ -1,0 +1,2 @@
+R001|T001|P001|Monthly|True|600.0,600.0
+R002|T002|P002|Monthly|True|610.0,610.0
