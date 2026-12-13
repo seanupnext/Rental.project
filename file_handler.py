@@ -1,4 +1,4 @@
-#     """Handles saving and loading PrimeStay data using text files."""
+"""Handles saving and loading PrimeStay data using text files."""
 
 from classes.property import Property
 from classes.tenant import Tenant
@@ -7,6 +7,8 @@ from classes.rental import Rental
 
 
 def save_apartments(apartments):
+    """Save apartment records to a text file."""
+
     with open("data/apartments.txt", "w") as file:
         for apartment in apartments:
             file.write(
@@ -15,7 +17,10 @@ def save_apartments(apartments):
                 f"{apartment.available}\n"
             )
 
+
 def load_apartments():
+    """Load apartment records from a text file."""
+    
     apartments = []
 
     try:

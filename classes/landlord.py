@@ -1,6 +1,6 @@
 
 class Landlord:
-    #       """Stores landlord contact information."""
+    """Stores landlord contact information."""
 
     def __init__(self, landlord_id, full_name, phone_number, email):
         self.landlord_id = landlord_id

@@ -1,6 +1,6 @@
 class Tenant:
-    #       """Stores tenant information and rental details."""
-    
+    """Stores tenant information and rental details."""
+
     def __init__(self, tenant_id, full_name, rented_apartment_id=None):
         self.tenant_id = tenant_id
         self.full_name = full_name

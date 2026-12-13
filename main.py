@@ -1,4 +1,4 @@
-#          """Main program for the PrimeStay apartment rental management system."""
+"""Main program for the PrimeStay apartment rental management system."""
 
 from classes.property import Property
 from classes.tenant import Tenant
@@ -13,8 +13,8 @@ from file_handler import (
 
 
 def main():
-        #    """Runs the PrimeStay rental management system."""
-        
+    """Runs the PrimeStay rental management system."""
+
     apartments = load_apartments()
     tenants = load_tenants()
     landlords = load_landlords()
@@ -93,8 +93,9 @@ def main():
              print("Landlord registered successfully!")
 
 
+
         elif choice == "6":
-            
+
             rental_id = input("Enter Rental ID: ")
             tenant_id = input("Enter Tenant ID: ")
             property_id = input("Enter Apartment ID: ")
@@ -110,33 +111,41 @@ def main():
                 if apartment.property_id == property_id:
                     apartment_found = apartment
 
-                if tenant_found is None:
-                   print("Tenant not found.")
+            if tenant_found is None:
+                print("Tenant not found.")
 
-                elif apartment_found is None:
-                   print("Apartment not found.")
+            elif apartment_found is None:
+                print("Apartment not found.")
 
-                elif not apartment_found.check_availability():
-                   print("Apartment is already rented.")
+            elif not apartment_found.check_availability():
+                print("Apartment is already rented.")
 
-                elif tenant_found.check_rental():
-                   print("Tenant already has an apartment.")
+            elif tenant_found.check_rental():
+                print("Tenant already has an apartment.")
 
-                else:
-                    rental_period = input("Enter Rental Period (Monthly/Yearly): ")
+            else:
+                rental_period = input(
+                    "Enter Rental Period (Monthly/Yearly): "
+                )
 
-                    while rental_period not in ["Monthly", "Yearly"]:
-                         print("Invalid rental period.")
-                         rental_period = input("Enter Rental Period (Monthly/Yearly): ")
+                while rental_period not in ["Monthly", "Yearly"]:
+                    print("Invalid rental period.")
+                    rental_period = input(
+                        "Enter Rental Period (Monthly/Yearly): "
+                    )
 
-                    rental = Rental(rental_id, tenant_found, apartment_found, rental_period)
-                    rentals.append(rental)
-                    tenant_found.assign_apartment(property_id)
-                    apartment_found.mark_as_rented()
-                    save_rentals(rentals)
+                rental = Rental(
+                    rental_id, tenant_found,
+                    apartment_found, rental_period
+                )
 
-                    print("Rental agreement created successfully!")
-                    rental.display_details()
+                rentals.append(rental)
+                tenant_found.assign_apartment(property_id)
+                apartment_found.mark_as_rented()
+                save_rentals(rentals)
+
+                print("Rental agreement created successfully!")
+                rental.display_details()
 
 
 
@@ -150,10 +159,10 @@ def main():
                     rental_found = rental
 
             if rental_found is None:
-                    print("Rental agreement not found.")
+                print("Rental agreement not found.")
 
             elif not rental_found.active:
-                    print("This rental agreement is no longer active.")
+                print("This rental agreement is no longer active.")
 
             else:
                 try:

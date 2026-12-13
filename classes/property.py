@@ -1,5 +1,5 @@
 class Property:
-    #             """Represents an apartment available for rent."""
+    """Represents an apartment available for rent."""
 
     def __init__(self, property_id, address, bedrooms, monthly_rent):
 

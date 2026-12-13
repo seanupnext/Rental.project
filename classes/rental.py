@@ -1,7 +1,7 @@
 
 class Rental:
-    #        """Manages rental agreements and monthly payments."""
-    
+    """Manages rental agreements and monthly payments."""
+
     def __init__(self, rental_id, tenant, property, rental_period):
         self.rental_id = rental_id
         self.tenant = tenant

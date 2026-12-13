@@ -1,2 +1,3 @@
 P001|Ontarioseestrasse 32|1|600.0|False
-P002|Ontarioseestrasse 33|1|610.0|True
+P002|Ontarioseestrasse 33|1|610.0|False
+P003|Ontarioseestrasse 34|1|620.0|True
